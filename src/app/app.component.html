@@ -1,0 +1,38 @@
+<h1>Kategorie zdjec</h1>
+<div class="form-check form-switch">
+<input checked class="form-check-input" type="checkbox"  [(ngModel)]="czyZwierzeta" id="zwierzeta">
+<label for="zwierzeta">Zwierzeta</label>
+</div>
+<div class="form-check form-switch">
+<input checked class="form-check-input" type="checkbox" [(ngModel)]="czyKwiaty" id="kwiaty">
+<label for="kwiaty">Kwiaty</label>
+</div>
+<div class="form-check form-switch">
+<input checked class="form-check-input" type="checkbox" [(ngModel)]="czyAuta" id="samochody">
+<label for="samochody">Samochody</label>
+</div>
+@for(zdj of tablica;track $index){
+  @if(czyKwiaty&&zdj.category==1){
+  <div class="obrazek">
+     <img [src]="'assets/' + zdj.filename" [alt]="zdj.alt">
+     <h4>ilosc pobrań: {{zdj.downloads}}</h4>
+     <button class="btn btn-success" (click)="Pobierz($index)">Pobierz</button>
+     </div>
+    }
+    @if(czyZwierzeta&&zdj.category==2){
+      <div class="obrazek">
+     <img [src]="'assets/' + zdj.filename" [alt]="zdj.alt">
+     <h4>ilosc pobrań: {{zdj.downloads}}</h4>
+     <button class="btn btn-success" (click)="Pobierz($index)">Pobierz</button>
+     </div>
+    }
+    @if(czyAuta&&zdj.category==3){
+      <div class="obrazek">
+     <img [src]="'assets/' + zdj.filename" [alt]="zdj.alt">
+     <h4>ilosc pobrań: {{zdj.downloads}}</h4>
+     <button class="btn btn-success" (click)="Pobierz($index)">Pobierz</button>
+     </div>
+    }
+    }
+
+

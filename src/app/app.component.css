@@ -1,0 +1,7 @@
+.obrazek{
+    float:left;
+}
+img{
+   margin:5px;
+   border-radius: 5%; 
+}
